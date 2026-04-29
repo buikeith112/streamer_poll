@@ -1,0 +1,5 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { VoteBar } from "./VoteBar";
+export function PollCard({ poll, compact = false }) {
+    return (_jsxs("div", { className: "rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-lg", children: [_jsxs("div", { className: "mb-3 flex items-center justify-between", children: [_jsx("h2", { className: "text-lg font-semibold", children: poll.question }), _jsx("span", { className: "rounded bg-slate-800 px-2 py-1 text-xs text-slate-300", children: poll.status.toUpperCase() })] }), _jsxs("div", { className: "mb-4 text-sm text-slate-300", children: ["Remaining: ", poll.remainingSeconds, "s | Total votes: ", poll.totalVotes] }), _jsx("div", { className: "space-y-3", children: poll.options.map((option, index) => (_jsx(VoteBar, { label: `${option.id}. ${option.label}`, votes: poll.voteCounts[index] ?? 0, percentage: poll.percentages[index] ?? 0 }, option.id))) }), !compact && poll.status === "ended" && poll.winner && (_jsxs("div", { className: "mt-4 rounded bg-emerald-950 px-3 py-2 text-sm text-emerald-300", children: ["Winner: ", poll.winner.label, poll.winner.tied ? " (tie)" : ""] }))] }));
+}
